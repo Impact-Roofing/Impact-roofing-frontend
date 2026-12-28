@@ -4,64 +4,52 @@ import ServiceCard, { ServiceItem } from "./ServiceCard";
 
 const SERVICES: ServiceItem[] = [
     {
-        category: "ROOFING",
-        title: "Complete Roof Replacement",
+        category: "REPAIRS",
+        title: "Roof Repairs",
         description:
-            "Upgrade your home with a brand-new roofing system built for superior durability, weather resistance, and long-term performance.",
+            "Fast, precise repairs for residential and commercial roofs, so your jobs stay on schedule.",
         points: [
-            "Premium roofing materials",
-            "Expert installation from start to finish",
-            "Built to protect for decades",
+            "Leak detection & targeted repairs",
+            "Shingle, flashing & flat-roof work",
+            "Clean, documented close-outs",
         ],
         image: "/assets/features/home/services/roofing.webp",
     },
     {
-        category: "SIDING",
-        title: "Professional Siding Services",
+        category: "STORM DAMAGE",
+        title: "Storm Damage Response",
         description:
-            "Enhance your home's appearance and protection with durable siding designed to withstand the elements.",
+            "Extra crews when storm backlog outgrows your capacity, from emergency tarping to full repairs.",
         points: [
-            "Improved curb appeal",
-            "Increased weather protection",
-            "Durable, low-maintenance materials",
+            "Rapid crew mobilization",
+            "Board-up & temporary protection",
+            "Insurance-ready documentation",
         ],
-        image: "/assets/features/home/services/siding.webp",
+        image: "/assets/features/home/services/ladder.webp",
     },
     {
         category: "GUTTERS",
         title: "Gutter Solutions",
         description:
-            "Protect your home by improving water flow and preventing costly damage.",
+            "Installation, repair and replacement that protects the structure and finishes your projects right.",
         points: [
             "Installation, repair & replacement",
-            "Improves drainage & prevents water damage",
+            "Proper drainage & water control",
             "Built for long-lasting performance",
         ],
         image: "/assets/features/home/services/gutter.webp",
     },
     {
-        category: "SOLAR ENERGY",
-        title: "Solar Panel Installation",
+        category: "SIDING",
+        title: "Siding Services",
         description:
-            "Integrate state-of-the-art solar solutions with your roofing system to maximize energy efficiency and reduce utility costs.",
+            "Durable siding installation and repair delivered with the same standards as your own crews.",
         points: [
-            "Clean, reliable power built to last",
-            "Seamless integration with your roof",
-            "Lower long-term energy bills",
+            "Installation & repair",
+            "Weather-resistant materials",
+            "Consistent, clean finishes",
         ],
-        image: "/assets/features/home/services/solar-panel.webp",
-    },
-    {
-        category: "LADDER ASSIST",
-        title: "Expert Ladder Assistance",
-        description:
-            "Safe access for insurance adjusters and inspectors with professional ladder setup and on-site support.",
-        points: [
-            "Fast leak detection & repair",
-            "Prevents structural damage",
-            "Reliable, long-lasting solutions",
-        ],
-        image: "/assets/features/home/services/ladder.webp",
+        image: "/assets/features/home/services/siding.webp",
     },
 ];
 
@@ -71,9 +59,7 @@ export default function Services() {
             id="services"
             className="relative w-full overflow-hidden bg-white py-20 lg:py-28"
         >
-            {/* Figura naranja decorativa — detrás del header (z-0), misma
-                técnica/forma que usamos en OurTeam.tsx. Mucho más grande
-                ahora, ocupando toda la esquina superior izquierda. */}
+            {/* Figura naranja decorativa — detrás del header (z-0) */}
             <div className="pointer-events-none absolute -left-70 -top-8 z-0 w-[145%] sm:-left-160 sm:-top-32 sm:w-[150%] lg:-left-340 lg:-top-60 lg:w-[155%]">
                 <svg
                     viewBox="0 0 1300 550"
@@ -104,13 +90,15 @@ export default function Services() {
             <div className="relative z-10 mx-auto max-w-6xl px-6 lg:px-10">
                 <div className="text-center">
                     <p className="text-sm font-bold tracking-[0.15em] text-[#F2733A]">
-                        WE SPECIALIZE IN
+                        WHAT WE DELIVER
                     </p>
                     <h2 className="mt-3 font-jost text-3xl font-extrabold leading-tight text-[#0B2545] lg:text-5xl">
-                        Everything Your Roof Needs
+                        Specialized Crews for Your Roofing Jobs
                     </h2>
-                    <p className="mt-3 text-lg font-bold text-[#0B2545] lg:text-xl">
-                        subcontracted / sub-contractor
+                    <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#0B2545]/70 lg:text-lg">
+                        Residential and commercial work across Greater Chicagoland,
+                        delivered by our own crews under our own brand, so your
+                        team can stay focused on growing your business.
                     </p>
                 </div>
 
@@ -130,17 +118,12 @@ export default function Services() {
                                 ?.scrollIntoView({ behavior: "smooth" });
                             history.pushState(null, "", "#contact");
                         }}
-                        className="group inline-flex items-center gap-6 rounded-full py-2.5 pl-8 pr-2.5 text-base font-bold tracking-wider text-[#0B2545] transition-all hover:scale-[1.03]"
-                        style={{
-                            background: "linear-gradient(180deg, #F0F2F5 0%, #FFFFFF 100%)",
-                            boxShadow: "0 10px 25px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1)",
-                            border: "1px solid rgba(0, 0, 0, 0.06)",
-                        }}
+                        className="group inline-flex items-center gap-4 rounded-md bg-[#FF6E1F] px-8 py-4 text-base font-bold tracking-wider text-white shadow-lg transition-all hover:bg-[#F2733A]"
                     >
-                        LET&apos;S GET STARTED
-                        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FF6E1F] text-white shadow-md transition-transform group-hover:translate-x-1">
-            <ArrowIcon />
-        </span>
+                        PARTNER WITH US
+                        <span className="transition-transform group-hover:translate-x-1">
+                            <ArrowIcon />
+                        </span>
                     </a>
                 </div>
             </div>

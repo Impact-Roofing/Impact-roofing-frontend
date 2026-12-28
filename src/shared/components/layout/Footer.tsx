@@ -6,12 +6,12 @@ import Link from "next/link";
 const NAVIGATE_LINKS = [
     { label: "About", href: "/#about" },
     { label: "Services", href: "/#services" },
-    { label: "How It Works", href: "/#how-it-works" },
-    { label: "Insurance", href: "/#insurance-adjusters" },
-    { label: "Our Team", href: "/#our-team" },
+    { label: "What We Bring", href: "/#what-we-bring" },
+    { label: "Compliance", href: "/#compliance" },
+    { label: "Capacity", href: "/#our-team" },
 ];
 
-const COMPANY_LINKS = [{ label: "Contact", href: "/#contact" }];
+const COMPANY_LINKS = [{ label: "Partner With Us", href: "/#contact" }];
 
 export default function Footer() {
     const year = new Date().getFullYear();
@@ -32,8 +32,12 @@ export default function Footer() {
                         </div>
 
                         <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#0B2545]/70">
-                            Honest roofing, done right—free inspections, transparent
-                            pricing, and craftsmanship built to last.
+                            Your trusted roofing service partner: labor, materials
+                            and equipment for roofing companies.
+                        </p>
+                        <p className="mt-3 max-w-xs text-xs leading-relaxed text-[#0B2545]/60">
+                            Serving Cook, DuPage, Lake, Will, Kane &amp; McHenry
+                            counties, IL.
                         </p>
 
                         <div className="mt-6 flex items-center justify-center gap-4 lg:justify-start">

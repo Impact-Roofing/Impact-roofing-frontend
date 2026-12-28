@@ -12,7 +12,7 @@ const SECTIONS = [
         title: "2. Information We Collect",
         body: `We may collect the following types of information:
 
-Information you provide directly: your name, phone number, email address, property address, and any additional notes or messages when you submit a contact form, request a free inspection, or otherwise reach out to us.
+Information you provide directly: your name, company name, role, phone number, email address, project area, and any additional details or messages when you submit a contact form, request a partnership call, or otherwise reach out to us.
 
 Information collected automatically: when you visit our website, we may automatically collect certain information about your device and browsing behavior, such as your IP address, browser type, pages visited, and the date and time of your visit. This is typically collected through cookies and similar tracking technologies, including tools such as Google Analytics and Meta (Facebook) Pixel.`,
     },
@@ -20,9 +20,9 @@ Information collected automatically: when you visit our website, we may automati
         title: "3. How We Use Your Information",
         body: `We use the information we collect to:
 
-• Respond to your inquiries and provide free quotes or inspections
-• Schedule and coordinate roofing services
-• Communicate with you about your project, appointments, or account
+• Respond to your inquiries and partnership requests
+• Schedule and coordinate subcontracting and roofing services
+• Communicate with you about your projects, appointments, or account
 • Send you marketing communications, including SMS messages and emails, where you have consented to receive them
 • Improve our website, services, and advertising
 • Comply with legal obligations`,
@@ -86,7 +86,7 @@ export default function PrivacyPolicyPage() {
                     Privacy Policy
                 </h1>
                 <p className="mt-3 text-sm text-[#0B2545]/50">
-                    Effective date: 17/08/2026
+                    Effective date: [Insert Date]
                 </p>
 
                 <div className="mt-10 flex flex-col gap-8">

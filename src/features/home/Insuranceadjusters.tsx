@@ -1,113 +1,60 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
 
 const POINTS = [
     {
-        title: "Free Quote",
-        description: "Get a fast, no-obligation estimate before any work begins.",
+        title: "Fully Insured",
+        description: "General liability and workers' comp coverage on every crew.",
+        icon: <ShieldIcon />,
+    },
+    {
+        title: "Certificates Fast",
+        description: "Certificates of insurance delivered within 24 hours.",
         icon: <TagIcon />,
     },
     {
-        title: "Fast Findings",
-        description: "Clear photo and video evidence with accurate findings.",
-        icon: <CameraIcon />,
-    },
-    {
-        title: "Communication",
-        description: "Work directly with our team from start to finish.",
-        icon: <PhoneIcon />,
-    },
-    {
-        title: "Certified",
-        description: "Trained and insured professionals on every inspection.",
+        title: "Safety First",
+        description: "Safety-trained crews following strict job-site protocols.",
         icon: <CheckIcon />,
+    },
+    {
+        title: "Clear Reporting",
+        description: "Progress photos and close-out reports on every project.",
+        icon: <CameraIcon />,
     },
 ];
 
 export default function InsuranceAdjusters() {
-    const sectionRef = useRef<HTMLElement>(null);
-    const [hasAnimated, setHasAnimated] = useState(false);
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting && !hasAnimated) {
-                    setHasAnimated(true);
-                    observer.disconnect();
-                }
-            },
-            { threshold: 0.15 }
-        );
-
-        if (sectionRef.current) {
-            observer.observe(sectionRef.current);
-        }
-
-        return () => observer.disconnect();
-    }, [hasAnimated]);
-
     return (
-        <section ref={sectionRef} id="insurance-adjusters" className="w-full bg-white py-20 lg:py-28 overflow-hidden">
+        <section id="compliance" className="w-full bg-white py-20 lg:py-28">
             <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 lg:grid-cols-2 lg:gap-16 lg:px-10">
-
                 {/* Izquierda — copy + cards */}
                 <div>
-                    {/* 1. Título principal (Entrada desde ARRIBA - 0ms) */}
-                    <div
-                        style={{ willChange: 'transform, opacity' }}
-                        className={`transition-all duration-1000 ease-out ${
-                            hasAnimated
-                                ? 'opacity-100 translate-y-0'
-                                : 'opacity-0 -translate-y-8'
-                        }`}
-                    >
-                        <h2 className="font-jost text-4xl font-extrabold leading-tight text-[#0B2545] lg:text-5xl">
-                            Roof Inspections
-                            <br />
-                            You Can Rely On.
-                        </h2>
-                    </div>
+                    <h2 className="font-jost text-4xl font-extrabold leading-tight text-[#0B2545] lg:text-5xl">
+                        Insured, Compliant,
+                        <br />
+                        Ready for Your Site.
+                    </h2>
+                    <p className="mt-4 max-w-md text-sm leading-relaxed text-[#0B2545]/70 lg:text-base">
+                        Insurance and compliance aren&apos;t an afterthought. Every
+                        crew is covered and documented{" "}
+                        <span className="font-semibold text-[#F2733A]">
+                            so your projects and your reputation stay protected.
+                        </span>
+                    </p>
 
-                    {/* 2. Párrafo descriptivo (Entrada desde la IZQUIERDA - Retraso de 200ms) */}
-                    <div
-                        style={{ willChange: 'transform, opacity' }}
-                        className={`transition-all duration-1000 delay-200 ease-out ${
-                            hasAnimated
-                                ? 'opacity-100 translate-x-0'
-                                : 'opacity-0 -translate-x-12'
-                        }`}
-                    >
-                        <p className="mt-4 max-w-md text-sm leading-relaxed text-[#0B2545]/70 lg:text-base">
-                            We work directly with adjusters to provide fast,
-                            third-party roof inspections backed by clear
-                            documentation{" "}
-                            <span className="font-semibold text-[#F2733A]">
-                                so claims move forward without guesswork.
-                            </span>
-                        </p>
-                    </div>
-
-                    {/* 3. Grid de puntos/características (Entrada desde ABAJO - Retraso de 400ms) */}
-                    <div
-                        style={{ willChange: 'transform, opacity' }}
-                        className={`mt-8 grid grid-cols-2 gap-3 sm:gap-4 transition-all duration-1000 delay-400 ease-out ${
-                            hasAnimated
-                                ? 'opacity-100 translate-y-0'
-                                : 'opacity-0 translate-y-12'
-                        }`}
-                    >
+                    <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
                         {POINTS.map((point) => (
                             <div
                                 key={point.title}
-                                className="rounded-xl bg-[#F2F3F5] p-4 transition-transform hover:-translate-y-1 duration-300"
+                                className="rounded-md border-l-4 border-[#FF6E1F] bg-[#0B2545]/5 p-4"
                             >
                                 <div className="flex items-center justify-between gap-2">
                                     <h3 className="text-sm font-bold text-[#0B2545] sm:text-base">
                                         {point.title}
                                     </h3>
-                                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F2733A] text-white">
+                                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#F2733A] text-white">
                                         {point.icon}
                                     </span>
                                 </div>
@@ -119,18 +66,11 @@ export default function InsuranceAdjusters() {
                     </div>
                 </div>
 
-                {/* Derecha — foto con CTA flotante (Entrada desde la DERECHA - Retraso de 600ms) */}
-                <div
-                    style={{ willChange: 'transform, opacity' }}
-                    className={`relative aspect-[4/5] w-full overflow-hidden rounded-2xl sm:aspect-[16/10] lg:aspect-[4/5] shadow-xl transition-all duration-1000 delay-600 ease-out ${
-                        hasAnimated
-                            ? 'opacity-100 translate-x-0'
-                            : 'opacity-0 translate-x-16'
-                    }`}
-                >
+                {/* Derecha — foto con CTA flotante */}
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg sm:aspect-[16/10] lg:aspect-[4/5]">
                     <Image
                         src="/assets/features/home/insurance/insurance.webp"
-                        alt="Insurance adjusters inspecting a roof"
+                        alt="Insured roofing crew working on a job site"
                         fill
                         className="object-cover"
                     />
@@ -144,15 +84,14 @@ export default function InsuranceAdjusters() {
                                 ?.scrollIntoView({ behavior: "smooth" });
                             history.pushState(null, "", "#contact");
                         }}
-                        className="absolute bottom-5 right-5 flex items-center gap-2 rounded-full bg-[#0B2545]/90 px-5 py-2.5 text-sm font-semibold tracking-wide text-white transition-transform hover:scale-[1.03]"
+                        className="absolute bottom-5 right-5 flex items-center gap-2 rounded-md bg-[#0B2545] px-5 py-3 text-sm font-semibold tracking-wide text-white transition-transform hover:scale-[1.03]"
                     >
-                        LET&apos;S GET STARTED
-                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F2733A] text-white">
+                        PARTNER WITH US
+                        <span className="flex h-6 w-6 items-center justify-center rounded-sm bg-[#F2733A] text-white">
                             <ArrowIcon />
                         </span>
                     </a>
                 </div>
-
             </div>
         </section>
     );
@@ -223,6 +162,14 @@ function CheckIcon() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
             />
+        </svg>
+    );
+}
+
+function ShieldIcon() {
+    return (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3 4 6v6c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V6l-8-3Z" stroke="white" strokeWidth="1.8" strokeLinejoin="round" />
         </svg>
     );
 }

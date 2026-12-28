@@ -4,8 +4,6 @@ import Header from "@/shared/components/layout/Header";
 import Footer from "@/shared/components/layout/Footer";
 import ProgressiveBlur from "@/shared/components/layout/ProgressiveBlur";
 import "./globals.css";
-import { FloatingActions } from "@/shared/components/floating/FloatingActions";
-import { GoogleMapsProvider } from "@/features/widget/GoogleMapsProvider";
 
 const jost = Jost({
     subsets: ["latin"],
@@ -22,7 +20,7 @@ const montserrat = Montserrat({
 });
 
 // TODO: reemplazar por el dominio real una vez esté definido/deployado.
-const SITE_URL = "https://www.impactroofing.com";
+const SITE_URL = "https://www.impactroofingteam.com";
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
@@ -32,20 +30,22 @@ export const metadata: Metadata = {
     // sigue este patrón). Si una página no define título propio, usa el
     // "default" de acá.
     title: {
-        default: "Impact Roofing | Roofing, Siding & Gutters in Chicago, IL",
+        default: "Impact Roofing | Roofing Service Partner for Contractors in Chicagoland",
         template: "%s | Impact Roofing",
     },
     description:
-        "Impact Roofing provides honest, expert roof replacement, siding, gutter, and storm damage repair services in Chicago and the surrounding suburbs. Free inspections, certified crews, and 20+ years of experience.",
+        "Impact Roofing is a roofing subcontractor and service partner for roofing companies in Greater Chicagoland. Overflow work, storm damage repairs, gutters and siding with labor, materials and equipment, fully insured and compliant.",
     keywords: [
-        "roofing Chicago",
-        "roof replacement Chicago",
-        "roof repair Illinois",
-        "storm damage roof repair",
-        "siding contractor Chicago",
-        "gutter installation Chicago",
-        "free roof inspection",
-        "insurance roof claim",
+        "roofing subcontractor Chicago",
+        "roofing service partner",
+        "roofing subcontractor Illinois",
+        "overflow roofing work",
+        "storm damage roof repair subcontractor",
+        "roof repair subcontractor Chicagoland",
+        "gutter and siding subcontractor",
+        "roofing labor and materials",
+        "commercial roofing subcontractor Chicago",
+        "roofing crews for contractors",
         "Impact Roofing",
     ],
     authors: [{ name: "Impact Roofing" }],
@@ -63,9 +63,9 @@ export const metadata: Metadata = {
         locale: "en_US",
         url: SITE_URL,
         siteName: "Impact Roofing",
-        title: "Impact Roofing | Roofing, Siding & Gutters in Chicago, IL",
+        title: "Impact Roofing | Roofing Service Partner for Contractors in Chicagoland",
         description:
-            "Honest, expert roofing services in Chicago and the surrounding suburbs. Free inspections, certified crews, and 20+ years of experience.",
+            "A roofing service partner for contractors in Greater Chicagoland. Overflow work, storm damage repairs, gutters and siding with labor, materials and equipment included.",
         images: [
             {
                 // TODO: reemplazar por una imagen real de 1200x630px (formato
@@ -73,16 +73,16 @@ export const metadata: Metadata = {
                 url: "/assets/shared/og/og-image.jpg",
                 width: 1200,
                 height: 630,
-                alt: "Impact Roofing — Chicago Roofing Contractor",
+                alt: "Impact Roofing — Roofing Service Partner in Chicagoland",
             },
         ],
     },
 
     twitter: {
         card: "summary_large_image",
-        title: "Impact Roofing | Roofing, Siding & Gutters in Chicago, IL",
+        title: "Impact Roofing | Roofing Service Partner for Contractors in Chicagoland",
         description:
-            "Honest, expert roofing services in Chicago and the surrounding suburbs. Free inspections, certified crews, and 20+ years of experience.",
+            "A roofing service partner for contractors in Greater Chicagoland. Overflow work, storm damage repairs, gutters and siding with labor, materials and equipment included.",
         images: ["/assets/shared/og/og-image.jpg"],
     },
 
@@ -139,10 +139,16 @@ const localBusinessJsonLd = {
         latitude: 41.9847,
         longitude: -88.0798,
     },
-    areaServed: {
-        "@type": "City",
-        name: "Chicago",
-    },
+    description:
+        "Roofing service partner and subcontractor for roofing companies: overflow work, storm damage repairs, gutters and siding.",
+    areaServed: [
+        "Cook County, IL",
+        "DuPage County, IL",
+        "Lake County, IL",
+        "Will County, IL",
+        "Kane County, IL",
+        "McHenry County, IL",
+    ].map((name) => ({ "@type": "AdministrativeArea", name })),
     priceRange: "$$",
     openingHoursSpecification: [
         {
@@ -182,12 +188,9 @@ export default function RootLayout({
             />
         </head>
         <body className="font-sans">
-        <GoogleMapsProvider>
-            <Header />
-            {children}
-            <FloatingActions />
-            <Footer />
-        </GoogleMapsProvider>
+        <Header />
+        {children}
+        <Footer />
 
         </body>
         </html>

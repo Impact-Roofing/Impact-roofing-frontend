@@ -4,10 +4,10 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const STATS = [
-    { value: "350+", label: "Projects Completed" },
-    { value: "100+", label: "Third-party roof inspections" },
-    { value: "20+", label: "Years of experience" },
-    { value: "100%", label: "Happy Costumers" },
+    { value: "450+", label: "Projects Completed" },
+    { value: "15+", label: "Years of experience" },
+    { value: "40+", label: "Skilled crew members" },
+    { value: "24h", label: "Response to every request" },
 ];
 
 export default function Metrics() {
@@ -35,7 +35,7 @@ export default function Metrics() {
     return (
         <section
             ref={sectionRef}
-            id="about"
+            id="results"
             className="relative w-full overflow-hidden bg-[#011C2D] py-20 lg:py-28"
         >
             {/* Franja naranja ondulada — decorativa, pegada al borde superior */}
@@ -60,9 +60,9 @@ export default function Metrics() {
                     src="/assets/features/home/metrics/metrics-background.webp"
                     alt=""
                     fill
-                    className="object-cover blur-sm"
+                    className="object-cover"
                 />
-                <div className="absolute inset-0 bg-[#000000]/50" />
+                <div className="absolute inset-0 bg-[#011C2D]/75" />
             </div>
 
             {/* Contenedor principal */}
@@ -81,17 +81,15 @@ export default function Metrics() {
                         ABOUT US
                     </p>
                     <h2 className="mt-3 font-jost text-4xl font-extrabold leading-tight text-white lg:text-5xl">
-                        Why We&apos;re
+                        Why Contractors
                         <br />
-                        Different
+                        Choose Impact
                     </h2>
                     <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-white/70 lg:mx-0">
-                        We combine expert craftsmanship, premium materials, and
-                        reliable service to deliver roofing solutions built for
-                        lasting performance. From detailed inspections to complete
-                        roof replacements, every project is completed with
-                        precision, transparency, and a commitment to protecting your
-                        home for years to come.
+                        Our crews take on the work your team can&apos;t schedule, with
+                        the quality, deadlines and compliance your own customers
+                        expect from you. Reliable capacity, without adding
+                        headcount.
                     </p>
 
                     {/* 2. Barras de progreso (Entrada con retraso - 200ms) */}
@@ -107,14 +105,14 @@ export default function Metrics() {
                         <div className="mx-auto mt-8 max-w-md lg:mx-0">
                             <div className="flex items-center justify-between">
                                 <span className="text-sm font-semibold text-[#F2733A]">
-                                    Precision &amp; Craftsmanship
+                                    On-Time Completion
                                 </span>
                                 <span className="text-lg font-extrabold text-[#F2733A]">
-                                    100%
+                                    98%
                                 </span>
                             </div>
-                            <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-white/15">
-                                <div className="h-full w-full rounded-full bg-[#F2733A]" />
+                            <div className="mt-2 h-3 w-full overflow-hidden rounded-sm bg-white/15">
+                                <div className="h-full w-[98%] rounded-sm bg-[#F2733A]" />
                             </div>
                         </div>
 
@@ -122,13 +120,15 @@ export default function Metrics() {
                         <div className="mx-auto mt-5 max-w-md lg:mx-0">
                             <div className="flex items-center justify-between">
                                 <span className="text-sm font-semibold text-white">
-                                    Unresolved Issues
+                                    Insurance &amp; Compliance
                                 </span>
                                 <span className="text-lg font-extrabold text-white">
-                                    0%
+                                    100%
                                 </span>
                             </div>
-                            <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-white/15" />
+                            <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-white/15">
+                                <div className="h-full w-full rounded-full bg-white" />
+                            </div>
                         </div>
                     </div>
 
@@ -152,17 +152,10 @@ export default function Metrics() {
                                     ?.scrollIntoView({ behavior: "smooth" });
                                 history.pushState(null, "", "#contact");
                             }}
-                            className="group mt-8 inline-flex items-center gap-6 rounded-full py-2.5 pl-8 pr-2.5 text-base font-bold tracking-wider text-white shadow-xl transition-all hover:scale-[1.03]"
-                            style={{
-                                background: "linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%)",
-                                backdropFilter: "blur(16px)",
-                                WebkitBackdropFilter: "blur(16px)",
-                                boxShadow: "0 10px 25px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3)",
-                                border: "1px solid rgba(255, 255, 255, 0.25)",
-                            }}
+                            className="group mt-8 inline-flex items-center gap-4 rounded-md bg-[#FF6E1F] px-8 py-4 text-base font-bold tracking-wider text-white shadow-xl transition-all hover:bg-[#F2733A]"
                         >
-                            GET A QUOTE
-                            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FF6E1F] text-[#1E2022] shadow-md transition-transform group-hover:translate-x-1">
+                            PARTNER WITH US
+                            <span className="transition-transform group-hover:translate-x-1">
                                 <ArrowIcon />
                             </span>
                         </a>

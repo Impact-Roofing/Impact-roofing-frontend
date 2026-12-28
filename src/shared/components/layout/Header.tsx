@@ -19,9 +19,9 @@ type NavLink = {
 const NAV_LINKS: NavLink[] = [
     { label: "About", href: "/#about" },
     { label: "Services", href: "/#services" },
-    { label: "How it works", href: "/#how-it-works" },
-    { label: "Insurance", href: "/#insurance-adjusters" },
-    { label: "Our team", href: "/#our-team" },
+    { label: "What we bring", href: "/#what-we-bring" },
+    { label: "Compliance", href: "/#compliance" },
+    { label: "Capacity", href: "/#our-team" },
 ];
 
 // Páginas donde el header necesita fondo sólido en vez de quedar
@@ -68,18 +68,12 @@ export default function Header() {
                 {/* CTA — ancla a #contact, <a> nativa */}
                 <a
                     href="/#contact"
-                    className="group hidden items-center gap-6 rounded-full py-2.5 pl-8 pr-2.5 text-sm font-bold tracking-wider text-white shadow-md transition-all hover:scale-[1.03] lg:flex"
-                    style={{
-                        background: "linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%)",
-                        backdropFilter: "blur(16px)",
-                        WebkitBackdropFilter: "blur(16px)",
-                        border: "1px solid rgba(255, 255, 255, 0.25)",
-                    }}
+                    className="group hidden items-center gap-3 rounded-md bg-[#FF6E1F] px-6 py-3 text-sm font-bold tracking-wider text-white shadow-md transition-all hover:bg-[#F2733A] lg:flex"
                 >
-                    CONTACT US
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6E1F] text-white shadow-md transition-transform group-hover:translate-x-1">
-        <ArrowIcon />
-    </span>
+                    PARTNER WITH US
+                    <span className="transition-transform group-hover:translate-x-1">
+                        <ArrowIcon />
+                    </span>
                 </a>
 
                 {/* Mobile toggle */}
@@ -96,23 +90,16 @@ export default function Header() {
                 </button>
             </div>
 
-            {/* Mobile menu */}
+            {/* Mobile menu — panel navy sólido */}
             {isMenuOpen && (
-                <div
-                    className="mx-4 mt-2 rounded-2xl border border-white/10 p-6 shadow-lg shadow-black/10 lg:hidden"
-                    style={{
-                        background: "rgba(255,255,255,0.1)",
-                        backdropFilter: "blur(20px)",
-                        WebkitBackdropFilter: "blur(20px)",
-                    }}
-                >
+                <div className="mx-4 mt-2 rounded-lg border border-white/10 bg-[#0B2545] p-6 shadow-lg lg:hidden">
                     <nav className="flex flex-col gap-1">
                         {NAV_LINKS.map((link) => (
                             <a
                                 key={link.href}
                                 href={link.href}
                                 onClick={() => setIsMenuOpen(false)}
-                                className="rounded-[10px] px-3 py-2.5 text-sm font-medium tracking-wide text-white transition-colors hover:bg-white/10"
+                                className="rounded-md px-3 py-2.5 text-sm font-medium tracking-wide text-white transition-colors hover:bg-white/10"
                             >
                                 {link.label}
                             </a>
@@ -120,19 +107,12 @@ export default function Header() {
                         <a
                             href="/#contact"
                             onClick={() => setIsMenuOpen(false)}
-                            className="group mt-3 flex items-center justify-between rounded-full py-2.5 pl-8 pr-2 text-sm font-bold tracking-wider text-white shadow-lg transition-all hover:scale-[1.03]"
-                            style={{
-                                background: "linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%)",
-                                backdropFilter: "blur(16px)",
-                                WebkitBackdropFilter: "blur(16px)",
-                                boxShadow: "0 10px 25px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3)",
-                                border: "1px solid rgba(255, 255, 255, 0.25)",
-                            }}
+                            className="group mt-3 flex items-center justify-between rounded-md bg-[#FF6E1F] px-6 py-3 text-sm font-bold tracking-wider text-white transition-all hover:bg-[#F2733A]"
                         >
-                            CONTACT US
-                            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6E1F] text-white shadow-md transition-transform group-hover:translate-x-1">
-        <ArrowIcon />
-    </span>
+                            PARTNER WITH US
+                            <span className="transition-transform group-hover:translate-x-1">
+                                <ArrowIcon />
+                            </span>
                         </a>
                     </nav>
                 </div>

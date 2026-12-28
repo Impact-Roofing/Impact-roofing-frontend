@@ -74,7 +74,7 @@ export default function About() {
                                     : 'opacity-0 -translate-x-16'
                             }`}
                         >
-                            Impact Roofing is a trusted roofing company that protects homes with expert craftsmanship and lasting solutions.
+                            Impact Roofing is the service partner roofing companies call when the work outgrows the crew: overflow, storm backlog and specialized jobs, delivered under our own brand.
                         </span>
 
                         {/* 4. Redes sociales (Entrada desde la DERECHA - Retraso de 600ms) */}

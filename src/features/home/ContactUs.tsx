@@ -3,11 +3,28 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+const ROLES = [
+    { value: "owner", label: "Owner" },
+    { value: "project-manager", label: "Project manager" },
+    { value: "operations", label: "Operations lead" },
+    { value: "other", label: "Other" },
+] as const;
+
+const NEEDS = [
+    { value: "overflow", label: "Overflow work" },
+    { value: "specialized", label: "Specialized support" },
+    { value: "storm", label: "Storm damage backlog" },
+    { value: "joint", label: "Joint project" },
+] as const;
+
 type FormData = {
     fullName: string;
+    company: string;
+    role: (typeof ROLES)[number]["value"];
     phone: string;
     email: string;
-    address: string;
+    needType: (typeof NEEDS)[number]["value"];
+    serviceArea: string;
     notes: string;
 };
 
@@ -15,9 +32,12 @@ type FormErrors = Partial<Record<keyof FormData, string>>;
 
 const initialFormData: FormData = {
     fullName: "",
+    company: "",
+    role: "owner",
     phone: "",
     email: "",
-    address: "",
+    needType: "overflow",
+    serviceArea: "",
     notes: "",
 };
 
@@ -50,7 +70,9 @@ export default function ContactUs() {
     }, [hasAnimated]);
 
     const handleInputChange = (
-        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+        e: React.ChangeEvent<
+            HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+        >
     ) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
@@ -58,12 +80,16 @@ export default function ContactUs() {
     };
 
     const validateForm = (): FormData | null => {
+        const clean = (v: string) => v.trim().replace(/<[^>]*>?/gm, "");
         const sanitized: FormData = {
-            fullName: formData.fullName.trim().replace(/<[^>]*>?/gm, ""),
+            fullName: clean(formData.fullName),
+            company: clean(formData.company),
+            role: formData.role,
             phone: formData.phone.trim(),
             email: formData.email.trim(),
-            address: formData.address.trim().replace(/<[^>]*>?/gm, ""),
-            notes: formData.notes.trim().replace(/<[^>]*>?/gm, ""),
+            needType: formData.needType,
+            serviceArea: clean(formData.serviceArea),
+            notes: clean(formData.notes),
         };
 
         const newErrors: FormErrors = {};
@@ -91,10 +117,14 @@ export default function ContactUs() {
             newErrors.email = "Please enter a valid email address.";
         }
 
-        if (!sanitized.address) {
-            newErrors.address = "Address is required.";
-        } else if (sanitized.address.length > 120) {
-            newErrors.address = "Address is too long (max 120 characters).";
+        if (!sanitized.company || sanitized.company.length < 2) {
+            newErrors.company = "Please enter your company name.";
+        } else if (sanitized.company.length > 80) {
+            newErrors.company = "Company name is too long (max 80 characters).";
+        }
+
+        if (sanitized.serviceArea.length > 120) {
+            newErrors.serviceArea = "Service area is too long (max 120 characters).";
         }
 
         if (sanitized.notes.length > 500) {
@@ -118,10 +148,13 @@ export default function ContactUs() {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    firstName: cleanData.fullName,
+                    name: cleanData.fullName,
+                    company: cleanData.company,
+                    role: cleanData.role,
                     email: cleanData.email,
                     phone: cleanData.phone,
-                    address: cleanData.address,
+                    needType: cleanData.needType,
+                    serviceArea: cleanData.serviceArea,
                     message: cleanData.notes,
                 }),
             });
@@ -152,17 +185,16 @@ export default function ContactUs() {
                     }`}
                 >
                     <p className="text-sm font-bold tracking-[0.15em] text-[#F2733A]">
-                        READY TO BEGIN?
+                        READY TO PARTNER?
                     </p>
                     <h2 className="mt-3 font-jost text-4xl font-extrabold leading-tight text-[#0B2545] lg:text-5xl">
-                        Get Your Free
+                        Let&apos;s Talk About
                         <br />
-                        Roof Assessment
+                        Your Next Project
                     </h2>
                     <p className="mt-4 max-w-md text-sm leading-relaxed text-[#0B2545]/70">
-                        Complete the form below, and our team will contact you
-                        shortly to learn more about your roofing needs and guide you
-                        through the next steps.
+                        Tell us about your company and the work you need covered. Our
+                        team will reach out to schedule a partnership call.
                     </p>
                 </div>
 
@@ -172,7 +204,7 @@ export default function ContactUs() {
                     {/* 2. Izquierda — Foto (Entrada desde la IZQUIERDA - Retraso de 300ms) */}
                     <div
                         style={{ willChange: 'transform, opacity' }}
-                        className={`relative aspect-[4/3] w-full overflow-hidden rounded-2xl lg:aspect-auto lg:h-full transition-all duration-1000 delay-300 ease-out ${
+                        className={`relative aspect-[4/3] w-full overflow-hidden rounded-lg lg:aspect-auto lg:h-full transition-all duration-1000 delay-300 ease-out ${
                             hasAnimated
                                 ? 'opacity-100 translate-x-0'
                                 : 'opacity-0 -translate-x-12'
@@ -180,7 +212,7 @@ export default function ContactUs() {
                     >
                         <Image
                             src="/assets/features/home/contact/contact-roof-alt.webp"
-                            alt="Roofer working on a residential roof under a clear blue sky"
+                            alt="Roofing crew working on a roof under a clear blue sky"
                             fill
                             className="object-cover"
                         />
@@ -196,41 +228,42 @@ export default function ContactUs() {
                         }`}
                     >
                         {submitted ? (
-                            <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-[#0B2545]/10 bg-[#F7FAFC] px-8 py-16 text-center">
+                            <div className="flex h-full flex-col items-center justify-center rounded-lg border border-[#0B2545]/10 bg-[#EEF2F6] px-8 py-16 text-center">
                                 <h3 className="font-jost text-2xl font-bold text-[#0B2545]">
                                     Thank you!
                                 </h3>
                                 <p className="mt-2 max-w-sm text-sm text-[#0B2545]/70">
-                                    We received your request — our team will reach
-                                    out shortly to schedule your free roof
-                                    assessment.
+                                    We received your request. Our team will reach out
+                                    shortly to schedule your partnership call.
                                 </p>
                             </div>
                         ) : (
                             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                                <FormField
-                                    id="fullName"
-                                    label="Full name"
-                                    required
-                                    error={errors.fullName}
-                                >
-                                    <input
-                                        id="fullName"
-                                        type="text"
-                                        name="fullName"
-                                        value={formData.fullName}
-                                        onChange={handleInputChange}
-                                        className={inputClasses(!!errors.fullName)}
-                                    />
-                                </FormField>
+                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                    <FormField id="fullName" label="Full name" required error={errors.fullName}>
+                                        <input
+                                            id="fullName"
+                                            type="text"
+                                            name="fullName"
+                                            value={formData.fullName}
+                                            onChange={handleInputChange}
+                                            className={inputClasses(!!errors.fullName)}
+                                        />
+                                    </FormField>
+                                    <FormField id="company" label="Company" required error={errors.company}>
+                                        <input
+                                            id="company"
+                                            type="text"
+                                            name="company"
+                                            value={formData.company}
+                                            onChange={handleInputChange}
+                                            className={inputClasses(!!errors.company)}
+                                        />
+                                    </FormField>
+                                </div>
 
                                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                    <FormField
-                                        id="phone"
-                                        label="Phone number"
-                                        required
-                                        error={errors.phone}
-                                    >
+                                    <FormField id="phone" label="Phone number" required error={errors.phone}>
                                         <input
                                             id="phone"
                                             type="tel"
@@ -240,12 +273,7 @@ export default function ContactUs() {
                                             className={inputClasses(!!errors.phone)}
                                         />
                                     </FormField>
-                                    <FormField
-                                        id="email"
-                                        label="Email"
-                                        required
-                                        error={errors.email}
-                                    >
+                                    <FormField id="email" label="Email" required error={errors.email}>
                                         <input
                                             id="email"
                                             type="email"
@@ -257,23 +285,55 @@ export default function ContactUs() {
                                     </FormField>
                                 </div>
 
+                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                    <FormField id="role" label="Your role">
+                                        <select
+                                            id="role"
+                                            name="role"
+                                            value={formData.role}
+                                            onChange={handleInputChange}
+                                            className={`${inputClasses(false)} cursor-pointer`}
+                                        >
+                                            {ROLES.map((r) => (
+                                                <option key={r.value} value={r.value}>
+                                                    {r.label}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </FormField>
+                                    <FormField id="needType" label="What do you need?">
+                                        <select
+                                            id="needType"
+                                            name="needType"
+                                            value={formData.needType}
+                                            onChange={handleInputChange}
+                                            className={`${inputClasses(false)} cursor-pointer`}
+                                        >
+                                            {NEEDS.map((n) => (
+                                                <option key={n.value} value={n.value}>
+                                                    {n.label}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </FormField>
+                                </div>
+
                                 <FormField
-                                    id="address"
-                                    label="Address"
-                                    required
-                                    error={errors.address}
+                                    id="serviceArea"
+                                    label="Project area (city or county)"
+                                    error={errors.serviceArea}
                                 >
                                     <input
-                                        id="address"
+                                        id="serviceArea"
                                         type="text"
-                                        name="address"
-                                        value={formData.address}
+                                        name="serviceArea"
+                                        value={formData.serviceArea}
                                         onChange={handleInputChange}
-                                        className={inputClasses(!!errors.address)}
+                                        className={inputClasses(!!errors.serviceArea)}
                                     />
                                 </FormField>
 
-                                <FormField id="notes" label="Extra notes" error={errors.notes}>
+                                <FormField id="notes" label="Project details" error={errors.notes}>
                                     <textarea
                                         id="notes"
                                         name="notes"
@@ -285,13 +345,13 @@ export default function ContactUs() {
                                 </FormField>
 
                                 {submitError && (
-                                    <p className="text-sm text-red-500">{submitError}</p>
+                                    <p className="text-sm text-[#C2410C]">{submitError}</p>
                                 )}
 
                                 <button
                                     type="submit"
                                     disabled={isLoading}
-                                    className="mt-2 cursor-pointer flex w-full items-center justify-center gap-2 rounded-full bg-[#F2733A] py-4 text-sm font-bold tracking-wide text-white transition-transform hover:scale-[1.01] disabled:opacity-70"
+                                    className="mt-2 cursor-pointer flex w-full items-center justify-center gap-2 rounded-md bg-[#F2733A] py-4 text-sm font-bold tracking-wide text-white transition-transform hover:scale-[1.01] disabled:opacity-70"
                                 >
                                     {isLoading ? (
                                         <svg
@@ -314,13 +374,13 @@ export default function ContactUs() {
                                             />
                                         </svg>
                                     ) : (
-                                        "FREE INSPECTION"
+                                        "REQUEST A PARTNERSHIP CALL"
                                     )}
                                 </button>
 
                                 <a
                                     href="tel:+13127303543"
-                                    className="mx-auto mt-1 flex items-center gap-2 rounded-full border border-[#0B2545]/30 px-6 py-2.5 text-sm text-[#0B2545]"
+                                    className="mx-auto mt-1 flex items-center gap-2 rounded-md border border-[#0B2545]/30 px-6 py-2.5 text-sm text-[#0B2545]"
                                 >
                                     Or call us{" "}
                                     <span className="font-bold">312-730-3543</span>
@@ -335,8 +395,8 @@ export default function ContactUs() {
 }
 
 const inputClasses = (hasError: boolean) =>
-    `w-full rounded-lg border ${
-        hasError ? "border-red-400" : "border-[#0B2545]/20"
+    `w-full rounded-md border ${
+        hasError ? "border-[#C2410C]" : "border-[#0B2545]/20"
     } bg-white px-4 py-3 text-sm text-[#0B2545] outline-none transition-colors focus:border-[#F2733A]`;
 
 function FormField({
@@ -359,10 +419,10 @@ function FormField({
                 className="mb-1.5 block text-xs font-medium text-[#0B2545]/60"
             >
                 {label}
-                {required && <span className="ml-0.5 text-red-500">*</span>}
+                {required && <span className="ml-0.5 text-[#F2733A]">*</span>}
             </label>
             {children}
-            {error && <p className="mt-1 text-xs text-red-500">{error}</p>}
+            {error && <p className="mt-1 text-xs text-[#C2410C]">{error}</p>}
         </div>
     );
 }

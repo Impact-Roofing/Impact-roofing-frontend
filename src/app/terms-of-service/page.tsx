@@ -10,11 +10,11 @@ const SECTIONS = [
     },
     {
         title: "2. Description of Services",
-        body: `Impact Roofing provides residential and commercial roofing services, including but not limited to roof inspections, replacements, repairs, siding, gutters, and emergency storm damage response. Services are subject to availability, on-site evaluation, and any applicable agreements signed between you and Impact Roofing.`,
+        body: `Impact Roofing provides subcontracting and service-partner support to roofing companies for residential and commercial projects, including labor, materials, and equipment for repairs, storm damage response, gutters, and siding. Services are subject to availability, on-site evaluation, and any written agreement signed between your company and Impact Roofing.`,
     },
     {
-        title: "3. Free Inspections and Quotes",
-        body: `Any free inspection, quote, or estimate offered through our Site is provided for informational purposes and does not constitute a binding contract. Final pricing and scope of work will be confirmed in a separate written agreement prior to the start of any work.`,
+        title: "3. Quotes and Project Agreements",
+        body: `Any quote or estimate offered through our Site or in response to a partnership request is provided for informational purposes and does not constitute a binding contract. Final pricing and scope of work will be confirmed in a separate written agreement prior to the start of any work.`,
     },
     {
         title: "4. Use of the Website",
@@ -70,7 +70,7 @@ export default function TermsOfServicePage() {
                     Terms of Service
                 </h1>
                 <p className="mt-3 text-sm text-[#0B2545]/50">
-                    Effective date: 17/08/2026
+                    Effective date: [Insert Date]
                 </p>
 
                 <div className="mt-10 flex flex-col gap-8">
