@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Jost, Montserrat } from "next/font/google";
 import Header from "@/shared/components/layout/Header";
 import Footer from "@/shared/components/layout/Footer";
+import { WeatherEffectsAsync} from "@/shared/components/layout/WeatherEffects/WeatherEffectsAsync";
 import ProgressiveBlur from "@/shared/components/layout/ProgressiveBlur";
 import "./globals.css";
 
@@ -191,6 +193,9 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        <Suspense fallback={null}>
+            <WeatherEffectsAsync />
+        </Suspense>
 
         </body>
         </html>
