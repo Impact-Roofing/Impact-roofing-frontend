@@ -379,11 +379,11 @@ export default function ContactUs() {
                                 </button>
 
                                 <a
-                                    href="tel:+13127303543"
+                                    href="tel:+18156662286"
                                     className="mx-auto mt-1 flex items-center gap-2 rounded-md border border-[#0B2545]/30 px-6 py-2.5 text-sm text-[#0B2545]"
                                 >
                                     Or call us{" "}
-                                    <span className="font-bold">312-730-3543</span>
+                                    <span className="font-bold">(815) 666-2286</span>
                                 </a>
                             </form>
                         )}

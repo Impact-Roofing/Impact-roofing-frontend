@@ -124,7 +124,7 @@ const localBusinessJsonLd = {
     name: "Impact Roofing",
     image: `${SITE_URL}/assets/shared/og/og-image.jpg`,
     url: SITE_URL,
-    telephone: "+13127303543",
+    telephone: "+18156662286",
     email: "info@impactroofing.com",
     address: {
         "@type": "PostalAddress",

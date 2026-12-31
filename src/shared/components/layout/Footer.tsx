@@ -86,8 +86,8 @@ export default function Footer() {
                                 info@impactroofing.com
                             </a>
                             <br />
-                            <a href="tel:+13127303543" className="hover:text-[#001321]">
-                                312-730-3543
+                            <a href="tel:+18156662286" className="hover:text-[#001321]">
+                                (815) 666-2286
                             </a>
                         </p>
                     </div>
